@@ -1,0 +1,146 @@
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--blue:#2340ff;--bg:#f3f3ef;--ink:#0e0f13;--gray:#55565a}
+body{background:var(--bg);color:#000;font:16px/1.7 "Noto Sans KR",sans-serif;word-break:keep-all}
+ul{list-style:none}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{line-height:1.3}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+section{padding-block:96px}
+section[id],footer{scroll-margin-top:16px}
+
+header{border-bottom:3px solid #ebebe7}
+header .wrap,nav{display:flex;align-items:center;justify-content:space-between;gap:28px}
+header .wrap{min-height:84px}
+.logo{font-size:24px;font-weight:900}
+.logo span{color:var(--blue)}
+nav a{font-weight:700}
+.btn{background:var(--blue);color:#fff;padding:10px 27px;border-radius:99px}
+
+.hero{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;padding-block:112px 56px}
+.status{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid #e4e4e0;border-radius:99px;padding:5px 17px;font-size:15px}
+.status::before{content:"";width:12px;height:12px;border-radius:50%;background:#1fa35b}
+.eyebrow{letter-spacing:.18em;margin-block:28px 40px}
+h1{font-size:64px;font-weight:500;line-height:1}
+h1 strong{display:block;color:var(--blue);font-size:clamp(56px,12vw,168px);line-height:1.05;letter-spacing:-.02em}
+.intro{font-size:19px;letter-spacing:.06em;margin-bottom:28px}
+.intro::before{content:"";display:block;width:40px;height:3px;background:#000;margin-block:24px 26px}
+.tags{display:flex;flex-wrap:wrap;gap:14px}
+.tags li{border:1px solid #000;border-radius:99px;padding:7px 18px;font-size:14px}
+
+.band{overflow:hidden;white-space:nowrap;background:var(--blue);color:#fff;font-size:28px;font-weight:700;padding-block:24px}
+.band.thin{background:none;color:#9a9ba2;font-size:23px;font-weight:500;padding-block:18px;border-bottom:1px solid #2a2b31}
+
+.label{color:var(--blue);font-weight:700;margin-bottom:24px}
+section h2{font-size:clamp(32px,4vw,48px);font-weight:900}
+section h2.big{font-size:clamp(56px,7vw,90px);font-weight:700}
+.sub{color:var(--gray);font-size:18px;margin-top:12px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:40px}
+.cards article{background:#fff;border:1px solid #9a9a96;border-radius:22px;padding:32px 38px 56px}
+.kicker{color:var(--gray);font-size:14px;font-weight:700;letter-spacing:.1em}
+.cards h3{font-size:24px;margin-block:12px 16px}
+.exp{margin-top:80px}
+.exp article{padding-bottom:36px}
+.exp time{color:var(--blue);font-weight:700;letter-spacing:.08em;font-size:15px}
+
+
+.resume{display:grid;grid-template-columns:1fr 337px;gap:52px;align-items:start}
+.rows{border-top:3px solid #000;margin-block:56px 56px;padding-top:28px}
+.rows li{display:grid;grid-template-columns:237px 1fr;gap:0 7px;padding:0 7px 30px}
+.rows time{color:var(--gray)}
+.rows h3{font-size:21px}
+.rows p{color:var(--gray);font-size:15px}
+aside h3{font-size:18px;margin-block:48px 20px}
+aside h3:first-child{margin-top:42px}
+aside .tags{gap:9px 5px}
+aside .tags li{padding:9px 15px}
+aside img{display:block;max-width:100%;height:auto}
+
+footer{background:var(--ink);color:#fff}
+.contact{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:48px;padding-block:96px 56px}
+.contact h2{font-size:clamp(52px,8vw,120px);line-height:.95}
+.contact h2 span{display:block;color:#8f9fff;font-weight:500;letter-spacing:.03em}
+.line{display:flex;justify-content:space-between;gap:24px;border-bottom:1px solid #2a2b31;padding-block:14px;font-size:19px;min-width:260px}
+.line span{color:#9a9ba2}
+button{font:700 15px "Noto Sans KR",sans-serif;color:#fff;background:none;border:1px solid #6676c8;border-radius:99px;padding:9px 21px;margin:22px 0 12px 8px;cursor:pointer}
+.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid #2a2b31;padding-block:20px 44px;color:#9a9ba2;font-size:14px}
+
+@media (max-width:900px){
+  section{padding-block:64px}
+  nav{gap:14px;font-size:14px}
+  .btn{padding:7px 14px}
+  .hero,.resume{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .rows li{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  .logo{font-size:20px}
+  nav{gap:10px}
+}
+nav a{white-space:nowrap}
+header .wrap{flex-wrap:wrap}
+@media (max-width:480px){
+  h1{font-size:40px}
+  h1 strong{font-size:17vw}
+}
+h1,.band,.label,.sub,.kicker,section h2.big,time,aside h3,.contact h2{font-family:"Space Grotesk","Noto Sans KR",sans-serif}
+.rows{margin-bottom:34px}
+.rows li{padding-bottom:52px}
+@media (max-width:480px){header .wrap{gap:8px;padding-block:14px}}
+
+/* 사원증 */
+header{position:relative;z-index:10;background:var(--bg);border-top:5px solid var(--blue)}
+.badge{position:relative;z-index:5;align-self:start;width:320px;margin:-112px 20px 0 0}
+.swing{display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;will-change:transform}
+.strap{position:relative;width:100%;height:110px}
+.strap i{position:absolute;bottom:0;left:calc(50% - 13px);width:26px;height:calc(100% + 1200px);transform-origin:50% 100%;rotate:-11deg;background:var(--blue) linear-gradient(90deg,#0004,#fff3 35%,#0000 60%,#0004)}
+.strap i+i{rotate:11deg}
+.hang{display:flex;flex-direction:column;align-items:center;width:100%;transform-origin:50% 0;will-change:transform}
+.clip{position:relative;z-index:2;margin-top:-6px;flex:none;filter:drop-shadow(0 3px 3px #0004)}
+.card{width:100%;margin-top:-30px;background:#fff;border-radius:22px;padding:22px;box-shadow:0 32px 56px -20px #0e0f1373,0 0 0 1px #0e0f1326;cursor:grab;touch-action:none;user-select:none;transform-origin:50% 0}
+.card:active{cursor:grabbing}
+.card::before{content:"";display:block;width:80px;height:18px;border-radius:9px;background:var(--bg);box-shadow:inset 0 2px 4px #0007;margin:-6px auto 14px}
+.photo{aspect-ratio:4/5;border-radius:22px;background:#dce2ff;margin-bottom:16px}
+.card h2{font-size:28px}
+.card p{font-size:14px;color:var(--gray)}
+.card dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-block:8px 16px}
+.card dl div{background:var(--bg);border-radius:12px;padding:10px 14px}
+.card dt{font-size:12px;color:var(--gray)}
+.card dd{font-size:14px;font-weight:700}
+@media (max-width:900px){.badge{justify-self:center;width:min(320px,100%);margin:0}.strap i{height:100%}}
+body{overflow-x:clip} /* 긴 끈 때문에 가로 스크롤이 생기지 않게 */
+/* 파란 띠 흐름: 같은 문구 두 벌을 한 벌 길이만큼 밀어서 끊김 없이 반복 */
+.flow>div{display:flex;width:max-content;animation:flow 40s linear infinite}
+@keyframes flow{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.flow>div{animation:none}}
+/* 호버: About·Experience 카드는 떠오르고, 해시태그는 파랗게 채워짐 */
+.cards article,.tags li{transition:translate .25s,box-shadow .25s,border-color .25s,background-color .25s,color .25s}
+.cards article:hover{translate:0 -8px;border-color:var(--blue);box-shadow:0 18px 36px -14px #2340ff66}
+.tags li:hover{translate:0 -3px;background:var(--blue);border-color:var(--blue);color:#fff}
+@media (prefers-reduced-motion:reduce){.cards article:hover,.tags li:hover{translate:none}}
+/* 상단 메뉴: 밑줄이 차오르고, Let's talk은 떠오름 (키보드 포커스도 동일) */
+nav a{transition:color .2s,background-color .2s,background-size .25s,translate .2s,box-shadow .2s}
+nav a:not(.btn){background:linear-gradient(var(--blue),var(--blue)) left bottom/0 2px no-repeat;padding-block:4px}
+nav a:not(.btn):is(:hover,:focus-visible){color:var(--blue);background-size:100% 2px}
+nav .btn:is(:hover,:focus-visible){translate:0 -3px;background:var(--ink);box-shadow:0 10px 20px -8px #0e0f1399}
+@media (prefers-reduced-motion:reduce){nav .btn:is(:hover,:focus-visible){translate:none}}
+/* 프로젝트 구 */
+.hint{color:var(--gray);margin-top:12px}
+.sphere{position:relative;height:clamp(520px,80vh,720px);cursor:grab;touch-action:pan-y;user-select:none}
+.sphere.drag,.sphere.drag .ball{cursor:grabbing}
+.ball{position:absolute;left:50%;top:50%;width:min(360px,56%);aspect-ratio:16/10;margin:0;padding:0;border:0;border-radius:6px;background:var(--img,linear-gradient(#0000,#0000)) center/cover var(--c);box-shadow:0 18px 36px -12px #0006;cursor:pointer;will-change:transform}
+.ball span{position:absolute;left:10px;bottom:10px;background:#0009;border-radius:99px;padding:0 10px;color:#fff;font:700 14px "Space Grotesk",sans-serif}
+.ball:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.tip{position:absolute;left:0;top:0;z-index:999;pointer-events:none;white-space:nowrap;background:var(--ink);color:#fff;border-radius:99px;padding:6px 16px;font-weight:700;font-size:14px;opacity:0;transition:opacity .2s}
+.tip.on{opacity:1}
+.detail{width:min(1100px,100% - 48px);margin:auto;border:0;border-radius:22px;padding:56px;background:var(--bg);color:#000}
+.detail[open]{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:center;animation:pop .35s ease}
+.detail::backdrop{background:#0e0f13cc}
+@keyframes pop{from{opacity:0;translate:0 24px}}
+.detail h3{font-size:36px;font-weight:900;margin-bottom:24px}
+.detail dl div{display:grid;grid-template-columns:80px 1fr;border-top:1px solid #d5d5d0;padding-block:12px}
+.detail dt{color:var(--gray)}
+.preview{border-radius:12px;background:var(--ink);padding:34px 8px 8px;box-shadow:0 24px 48px -20px #0008;position:relative}
+.preview::before{content:"● ● ●";position:absolute;left:14px;top:5px;color:#777;font-size:11px}
+.preview div{aspect-ratio:16/10;background:var(--img,linear-gradient(#0000,#0000)) center/cover var(--c);border-radius:6px}
+.close{position:absolute;right:16px;top:16px;width:44px;height:44px;margin:0;padding:0;font-size:24px;color:#000;border:1px solid #999}
+@media (max-width:900px){.detail[open]{grid-template-columns:1fr;padding:64px 24px 24px}}
