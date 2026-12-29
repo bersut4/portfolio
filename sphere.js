@@ -6,14 +6,24 @@ const tip = sphere.querySelector('.tip');
 const detail = document.querySelector('.detail');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const points = [[0,0,1],[1,0,0],[0,1,0],[-1,0,0],[0,-1,0],[0,0,-1]];
-let yaw = .5, pitch = -.4, vy = 0, vp = 0, drag = null, hover = null, goal = null, seen = false, raf = 0;
+let vy = 0, vp = 0, drag = null, hover = null, goal = null, seen = false, raf = 0;
+
+// 화면 기준으로 조금씩 누적 회전 (위아래도 제한 없이 돈다)
+function rotate(yaw, pitch) {
+  for (const p of points) {
+    const [x, y, z] = p;
+    const x1 = x * Math.cos(yaw) + z * Math.sin(yaw), z1 = z * Math.cos(yaw) - x * Math.sin(yaw);
+    p[0] = x1;
+    p[1] = y * Math.cos(pitch) - z1 * Math.sin(pitch);
+    p[2] = y * Math.sin(pitch) + z1 * Math.cos(pitch);
+  }
+}
+rotate(.5, -.4);
 
 function draw() {
   const rx = Math.max(0, sphere.clientWidth / 2 - 190), ry = sphere.clientHeight / 2 - 120;
   balls.forEach((el, i) => {
-    const [x, y, z] = points[i];
-    const x1 = x * Math.cos(yaw) + z * Math.sin(yaw), z1 = z * Math.cos(yaw) - x * Math.sin(yaw);
-    const y2 = y * Math.cos(pitch) - z1 * Math.sin(pitch), z2 = y * Math.sin(pitch) + z1 * Math.cos(pitch);
+    const [x1, y2, z2] = points[i];
     const near = (z2 + 1) / 2;
     el.style.transform = `translate(-50%,-50%) translate(${x1 * rx}px,${y2 * ry}px) scale(${.4 + .6 * near})`;
     el.style.opacity = .35 + .65 * near;
@@ -21,14 +31,14 @@ function draw() {
   });
 }
 
-function tick() {
+function tick(t) {
+  const spin = still ? 0 : .0028, axis = t / 7000; // 회전축이 천천히 바뀌어 모든 카드가 위아래를 지난다
   if (goal) { // 키보드로 선택한 카드를 앞으로
-    yaw += Math.atan2(Math.sin(goal[0] - yaw), Math.cos(goal[0] - yaw)) * .12;
-    pitch += (goal[1] - pitch) * .12;
+    const [x, y, z] = goal;
+    rotate(-Math.atan2(x, z) * .12, Math.atan2(y, Math.hypot(x, z)) * .12);
   } else if (!drag) {
     vy *= .95; vp *= .95;
-    yaw += vy + (still ? 0 : .0025);
-    pitch = Math.max(-1.2, Math.min(1.2, pitch + vp));
+    rotate(vy + spin * Math.cos(axis), vp + spin * Math.sin(axis));
   }
   draw();
   raf = seen && !detail.open ? requestAnimationFrame(tick) : 0;
@@ -36,6 +46,7 @@ function tick() {
 const run = () => { if (!raf) raf = requestAnimationFrame(tick); };
 
 function open(el) {
+  if (el.dataset.url) return window.open(el.dataset.url, '_blank', 'noopener');
   for (const k of ['--c', '--img']) detail.style.setProperty(k, el.style.getPropertyValue(k));
   detail.querySelector('.label').textContent = el.dataset.no;
   detail.querySelector('h3').textContent = el.dataset.title;
@@ -57,7 +68,8 @@ sphere.addEventListener('pointermove', e => {
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     drag.x = e.clientX; drag.y = e.clientY; drag.path += Math.hypot(dx, dy);
     vy = dx * .005; vp = -dy * .005;
-    yaw += vy; pitch = Math.max(-1.2, Math.min(1.2, pitch + vp));
+    rotate(vy, vp);
+    draw();
   }
   hover = drag ? null : e.target.closest('.ball');
   if (hover) tip.textContent = hover.dataset.title;
@@ -75,8 +87,7 @@ balls.forEach((el, i) => {
   el.addEventListener('click', e => { if (!e.detail) open(el); }); // Enter/Space
   el.addEventListener('focus', () => {
     if (!el.matches(':focus-visible')) return;
-    const [x, y, z] = points[i];
-    goal = [-Math.atan2(x, z), Math.atan2(y, Math.hypot(x, z))];
+    goal = points[i];
   });
   el.addEventListener('blur', () => goal = null);
 });
