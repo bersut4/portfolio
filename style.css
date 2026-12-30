@@ -162,7 +162,7 @@ nav .btn:is(:hover,:focus-visible){translate:0 -3px;background:var(--ink);box-sh
 #theme[aria-checked="true"]{background:var(--blue)}
 #theme[aria-checked="true"] .knob{translate:28px 0}
 #theme:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.tools li{border-radius:10px}
+.tools li{clip-path:inset(1px round 12px)} /* 그림에 섞인 밝은 배경 테두리를 잘라냄 */
 :root[data-theme="dark"]{--bg:#17181d;--gray:#b4b6bd;color-scheme:dark}
 [data-theme="dark"] body{color:#eceef2}
 [data-theme="dark"] header{border-bottom-color:#2a2b31}
@@ -176,3 +176,16 @@ nav .btn:is(:hover,:focus-visible){translate:0 -3px;background:var(--ink);box-sh
 [data-theme="dark"] :is(.logo span,h1 strong,.label,.exp time,nav a:not(.btn):hover,.lang span:hover){color:#8f9fff}
 @media (prefers-reduced-motion:reduce){#theme,.knob{transition:none}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.8s}
+.legal a{display:inline-block;transition:color .2s,translate .2s}
+.legal a:is(:hover,:focus-visible){color:#fff;translate:0 -4px;text-decoration:underline;text-underline-offset:5px}
+@media (prefers-reduced-motion:reduce){.legal a:is(:hover,:focus-visible){translate:none}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}} /* Back to top·메뉴 클릭 시 부드럽게 이동 */
+#mute{flex:none;display:grid;place-items:center;width:32px;height:32px;margin-right:-16px;padding:0;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}
+#mute svg{width:22px;height:22px}
+#mute:hover{background:#8883}
+#mute:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#mute .off,#mute[aria-pressed="true"] .wave{display:none}
+#mute[aria-pressed="true"] .off{display:inline}
+@media (max-width:900px){#mute{margin-right:-6px}}
+/* 휴대폰: 소리·테마 버튼은 로고 줄 오른쪽에 */
+@media (max-width:480px){header .wrap{position:relative;padding-bottom:14px}nav{flex-wrap:wrap}#theme,#mute{position:absolute;top:15px;right:0}#mute{right:68px;margin:0}}

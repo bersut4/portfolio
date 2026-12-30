@@ -11,7 +11,7 @@
 <body id="top">
 <header><div class="wrap">
   <a class="logo" href="#top">권은별<span>.</span></a>
-  <nav><a href="#about">About</a><a href="#work">Work</a><a href="#resume">Resume</a><a class="btn" href="#contact">Let’s talk</a><button type="button" id="theme" role="switch" aria-checked="false" aria-label="다크 모드"><span class="knob" aria-hidden="true"><svg class="sun" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg><svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11Z"/></svg></span></button></nav>
+  <nav><a href="#about">About</a><a href="#work">Work</a><a href="#resume">Resume</a><a class="btn" href="#contact">Let’s talk</a><button type="button" id="mute" aria-pressed="false" aria-label="소리 끄기" title="소리 끄기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z" fill="currentColor"/><path class="wave" d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/><path class="off" d="m16 9 6 6M22 9l-6 6"/></svg></button><button type="button" id="theme" role="switch" aria-checked="false" aria-label="다크 모드"><span class="knob" aria-hidden="true"><svg class="sun" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg><svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11Z"/></svg></span></button></nav>
 </div></header>
 <main>
 <section class="hero wrap">
@@ -154,6 +154,34 @@ theme.onclick = () => {
   if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return apply();
   document.startViewTransition(apply);
 };
+</script>
+<script>
+// 배움·자격증 줄에 마우스를 올리면 짧은 음(도레미솔라). 파일 없이 Web Audio로 만든다
+const notes = [523, 587, 659, 784, 880];
+let audio, muted = false;
+try { muted = localStorage.muted === '1'; } catch {}
+const mute = document.getElementById('mute');
+const showMute = () => { mute.setAttribute('aria-pressed', muted); mute.title = muted ? '소리 켜기' : '소리 끄기'; };
+showMute();
+mute.onclick = () => {
+  muted = !muted;
+  showMute();
+  try { localStorage.muted = muted ? '1' : '0'; } catch {}
+};
+// 브라우저는 클릭·키 입력 전에는 소리를 막는다
+const unlock = () => { audio ||= new AudioContext(); audio.resume(); };
+addEventListener('pointerdown', unlock);
+addEventListener('keydown', unlock);
+document.querySelectorAll('.rows li').forEach((li, i) => li.addEventListener('pointerenter', e => {
+  if (muted || e.pointerType !== 'mouse' || audio?.state !== 'running') return;
+  const osc = audio.createOscillator(), gain = audio.createGain(), t = audio.currentTime;
+  osc.frequency.value = notes[i % notes.length] * (i < notes.length ? 1 : 2);
+  gain.gain.setValueAtTime(.08, t);
+  gain.gain.exponentialRampToValueAtTime(.001, t + .25);
+  osc.connect(gain).connect(audio.destination);
+  osc.start(t);
+  osc.stop(t + .25);
+}));
 </script>
 <script src="badge.js"></script>
 <script src="sphere.js"></script>
