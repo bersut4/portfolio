@@ -3,7 +3,6 @@
 const sphere = document.querySelector('.sphere');
 const balls = [...sphere.querySelectorAll('.ball')];
 const tip = sphere.querySelector('.tip');
-const detail = document.querySelector('.detail');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const points = [[0,0,1],[1,0,0],[0,1,0],[-1,0,0],[0,-1,0],[0,0,-1]];
 let vy = 0, vp = 0, drag = null, hover = null, goal = null, seen = false, raf = 0;
@@ -41,17 +40,12 @@ function tick(t) {
     rotate(vy + spin * Math.cos(axis), vp + spin * Math.sin(axis));
   }
   draw();
-  raf = seen && !detail.open ? requestAnimationFrame(tick) : 0;
+  raf = seen ? requestAnimationFrame(tick) : 0;
 }
 const run = () => { if (!raf) raf = requestAnimationFrame(tick); };
 
 function open(el) {
-  if (el.dataset.url) return window.open(el.dataset.url, '_blank', 'noopener');
-  for (const k of ['--c', '--img']) detail.style.setProperty(k, el.style.getPropertyValue(k));
-  detail.querySelector('.label').textContent = el.dataset.no;
-  detail.querySelector('h3').textContent = el.dataset.title;
-  tip.classList.remove('on');
-  detail.showModal();
+  window.open(el.dataset.url, '_blank', 'noopener');
 }
 
 sphere.addEventListener('pointerdown', e => {
@@ -91,10 +85,6 @@ balls.forEach((el, i) => {
   });
   el.addEventListener('blur', () => goal = null);
 });
-detail.querySelector('.close').onclick = () => detail.close();
-detail.addEventListener('click', e => { if (e.target === detail) detail.close(); });
-detail.addEventListener('close', run);
-
 new IntersectionObserver(([en]) => { seen = en.isIntersecting; if (seen) run(); }).observe(sphere);
 draw();
 })();
