@@ -65,10 +65,14 @@ footer{background:var(--ink);color:#fff}
 .contact h2 span{display:block;color:#8f9fff;font-weight:500;letter-spacing:.03em}
 .line{display:flex;justify-content:space-between;gap:24px;border-bottom:1px solid #2a2b31;padding-block:14px;font-size:19px;min-width:260px}
 .line span{color:#9a9ba2}
-button{font:700 15px "Noto Sans KR",sans-serif;color:#fff;background:none;border:1px solid #6676c8;border-radius:99px;padding:9px 21px;margin:22px 0 12px 8px;cursor:pointer}
-button#copy{transition:translate .25s,background-color .25s,border-color .25s}
-button#copy:is(:hover,:focus-visible){translate:0 -3px;background:var(--blue);border-color:var(--blue)}
-@media (prefers-reduced-motion:reduce){button#copy:is(:hover,:focus-visible){translate:none}}
+.line{position:relative}
+.line a{margin-left:auto}
+#copy{align-self:center;display:grid;place-items:center;width:28px;height:28px;margin:0 0 0 -16px;padding:0;border:0;border-radius:8px;background:none;color:#9a9ba2;cursor:pointer;transition:translate .25s,background-color .25s,color .25s}
+#copy:is(:hover,:focus-visible){translate:0 -3px;background:var(--blue);color:#fff}
+#copy .i-check,#copy.done .i-copy{display:none}
+#copy.done .i-check{display:inline}
+.line .copied{position:absolute;right:0;bottom:calc(100% - 2px);font-size:13px;color:#8f9fff;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){#copy:is(:hover,:focus-visible){translate:none}}
 .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid #2a2b31;padding-block:20px 44px;color:#9a9ba2;font-size:14px}
 
 @media (max-width:900px){
