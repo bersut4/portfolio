@@ -45,20 +45,26 @@ card.addEventListener('pointerdown', e => {
   run();
 });
 card.addEventListener('pointermove', e => {
-  if (grab) {
-    const [angle, dist] = polar(e);
-    a = clamp(angle - grab.da, -.9, .9);
-    s = clamp(dist - grab.dr, -40, 140);
-  } else if (!calm && e.pointerType === 'mouse') {
-    const r = card.getBoundingClientRect();
-    ry = ((e.clientX - r.left) / r.width - .5) * 16;
-    rx = (.5 - (e.clientY - r.top) / r.height) * 12;
-  }
-  grab ? run() : draw();
+  if (!grab) return;
+  const [angle, dist] = polar(e);
+  a = clamp(angle - grab.da, -.9, .9);
+  s = clamp(dist - grab.dr, -40, 140);
+  run();
+});
+// 기울기는 움직이지 않는 .badge 기준: 기울어진 카드를 기준으로 하면 모서리에서 들락거리며 떨린다
+badge.addEventListener('pointermove', e => {
+  if (grab || calm || e.pointerType !== 'mouse') return;
+  const r = badge.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width - .5;
+  const y = (e.clientY - r.bottom) / card.offsetHeight + .5; // 카드 가운데가 0
+  const over = y >= -.5;
+  ry = over ? clamp(x, -.5, .5) * 16 : 0;
+  rx = over ? -clamp(y, -.5, .5) * 12 : 0;
+  draw();
 });
 const release = () => { grab = null; run(); };
 card.addEventListener('pointerup', release);
 card.addEventListener('pointercancel', release);
-card.addEventListener('pointerleave', () => { if (!grab) { rx = ry = 0; draw(); } });
+badge.addEventListener('pointerleave', () => { if (!grab) { rx = ry = 0; draw(); } });
 draw();
 run();
