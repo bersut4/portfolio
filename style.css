@@ -180,12 +180,17 @@ nav .btn:is(:hover,:focus-visible){translate:0 -3px;background:var(--ink);box-sh
 .legal a:is(:hover,:focus-visible){color:#fff;translate:0 -4px;text-decoration:underline;text-underline-offset:5px}
 @media (prefers-reduced-motion:reduce){.legal a:is(:hover,:focus-visible){translate:none}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}} /* Back to top·메뉴 클릭 시 부드럽게 이동 */
-#mute{flex:none;display:grid;place-items:center;width:32px;height:32px;margin-right:-16px;padding:0;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}
+#mute{flex:none;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}
 #mute svg{width:22px;height:22px}
 #mute:hover{background:#8883}
 #mute:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 #mute .off,#mute[aria-pressed="true"] .wave{display:none}
 #mute[aria-pressed="true"] .off{display:inline}
-@media (max-width:900px){#mute{margin-right:-6px}}
+.vol{position:relative;flex:none;margin-right:-16px}
+.vol .pop{z-index:2;position:absolute;top:100%;left:50%;translate:-50% 0;padding-top:8px;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
+.vol:is(:hover,:focus-within) .pop{visibility:visible;opacity:1}
+.vol .pop>span{display:block;padding:8px 14px;background:var(--bg);border:1px solid #8886;border-radius:99px;box-shadow:0 10px 24px -10px #0006}
+#volume{display:block;width:100px;height:20px;accent-color:var(--blue);cursor:pointer}
+@media (max-width:900px){.vol{margin-right:-6px}}
 /* 휴대폰: 소리·테마 버튼은 로고 줄 오른쪽에 */
-@media (max-width:480px){header .wrap{position:relative;padding-bottom:14px}nav{flex-wrap:wrap}#theme,#mute{position:absolute;top:15px;right:0}#mute{right:68px;margin:0}}
+@media (max-width:480px){header .wrap{position:relative;padding-bottom:14px}nav{flex-wrap:wrap}#theme,.vol{position:absolute;top:15px;right:0}.vol{right:68px;margin:0}.vol .pop{left:auto;right:0;translate:none}}
