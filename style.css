@@ -53,7 +53,11 @@ aside h3{font-size:18px;margin-block:48px 20px}
 aside h3:first-child{margin-top:42px}
 aside .tags{gap:9px 5px}
 aside .tags li{padding:9px 15px}
-aside img{display:block;max-width:100%;height:auto}
+.tools{display:flex;gap:9px;list-style:none}
+.tools li{width:42px;height:42px;background:url(tools.png) var(--x) 0;transform-origin:50% 100%}
+.tools li:hover{animation:shake .15s ease-in-out infinite}
+@keyframes shake{25%{rotate:-12deg}75%{rotate:12deg}}
+@media (prefers-reduced-motion:reduce){.tools li:hover{animation:none}}
 
 footer{background:var(--ink);color:#fff}
 .contact{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:48px;padding-block:96px 56px}
