@@ -94,8 +94,11 @@ header .wrap{flex-wrap:wrap}
   h1 strong{font-size:17vw}
 }
 h1,.band,.label,.sub,.kicker,section h2.big,time,aside h3,.contact h2{font-family:"Space Grotesk","Noto Sans KR",sans-serif}
-.rows{margin-bottom:34px}
-.rows li{padding-bottom:52px}
+/* 줄마다 호버하면 옅은 배경 + 안쪽으로 밀림 */
+.rows{margin-bottom:66px;padding-top:8px}
+.rows li{padding:20px 7px;border-bottom:1px solid #d5d5d0;border-radius:16px;transition:background-color .25s,padding .25s}
+.rows li:hover{background:#e7e8e1;padding-inline:12px}
+@media (prefers-reduced-motion:reduce){.rows li{transition:none}}
 @media (max-width:480px){header .wrap{gap:8px;padding-block:14px}}
 
 /* 사원증 */
@@ -129,9 +132,9 @@ body{overflow-x:clip} /* 긴 끈 때문에 가로 스크롤이 생기지 않게 
 .tags li:hover{translate:0 -3px;background:var(--blue);border-color:var(--blue);color:#fff}
 @media (prefers-reduced-motion:reduce){.cards article:hover,.tags li:hover{translate:none}}
 /* 상단 메뉴: 밑줄이 차오르고, Let's talk은 떠오름 (키보드 포커스도 동일) */
-nav a{transition:color .2s,background-color .2s,background-size .25s,translate .2s,box-shadow .2s}
-nav a:not(.btn){background:linear-gradient(var(--blue),var(--blue)) left bottom/0 2px no-repeat;padding-block:4px}
-nav a:not(.btn):is(:hover,:focus-visible){color:var(--blue);background-size:100% 2px}
+nav a,.lang span{transition:color .2s,background-color .2s,background-size .25s,translate .2s,box-shadow .2s}
+nav a:not(.btn),.lang span{background:linear-gradient(var(--blue),var(--blue)) left bottom/0 2px no-repeat;padding-block:4px}
+nav a:not(.btn):is(:hover,:focus-visible),.lang span:hover{color:var(--blue);background-size:100% 2px}
 nav .btn:is(:hover,:focus-visible){translate:0 -3px;background:var(--ink);box-shadow:0 10px 20px -8px #0e0f1399}
 @media (prefers-reduced-motion:reduce){nav .btn:is(:hover,:focus-visible){translate:none}}
 /* 프로젝트 구 */
